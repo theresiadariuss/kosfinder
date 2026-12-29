@@ -57,12 +57,16 @@ class _KosListScreenState extends State<KosListScreen> {
             icon: const Icon(Icons.person_outline),
             onPressed: () async {
               final auth = context.read<AuthProvider>();
+              final listProvider = context.read<KosListProvider>();
               if (auth.currentUser != null) {
-                Navigator.of(context).push(
+                await Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const OwnerDashboardScreen(),
                   ),
                 );
+                if (mounted) {
+                  listProvider.loadKos();
+                }
               } else {
                 final result = await Navigator.of(context).push<bool>(
                   MaterialPageRoute<bool>(
@@ -70,11 +74,14 @@ class _KosListScreenState extends State<KosListScreen> {
                   ),
                 );
                 if (result == true && context.mounted) {
-                  Navigator.of(context).push(
+                  await Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const OwnerDashboardScreen(),
                     ),
                   );
+                  if (mounted) {
+                    listProvider.loadKos();
+                  }
                 }
               }
             },

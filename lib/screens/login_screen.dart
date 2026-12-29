@@ -125,12 +125,15 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 12),
               TextButton(
                 key: const Key('go_to_register_button'),
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
+                onPressed: () async {
+                  final registered = await Navigator.of(context).push<bool>(
+                    MaterialPageRoute<bool>(
                       builder: (_) => const RegisterScreen(),
                     ),
                   );
+                  if (registered == true && context.mounted) {
+                    Navigator.of(context).pop(true);
+                  }
                 },
                 child: const Text('Belum punya akun? Daftar di sini'),
               ),
